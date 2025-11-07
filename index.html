@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!--Tildes-->
+  <meta charset="UTF-8">
+
+  <!--Ajusta la pagina en diferentes pantallas-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CleanGo</title>
+  <link rel="icon" type="image/png" href="Imagenes/EduarLogo.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!--Boostrap-->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/general.css">
+</head>
+
+
+
+<body>
+  <header>
+    <nav>
+      <a class="none" href="./index.html">
+        <div class="logo">
+          <img src="Imagenes/Logo.png" alt="Logo">
+          <p>CleanGo !</p>
+        </div>
+      </a>
+      <!-- Botón hamburguesa -->
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <!-- Menú de navegación -->
+      <ul id="menuNav">
+        <li><a href="inicioSesion.html">Iniciar Sesión</a></li>
+        <li><a href="login.html">Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section>
+    <div class="hero">
+
+    <!-- Mapa embebido en lugar de imagen -->
+    <iframe 
+
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3248.665231170118!2d-74.08859018477597!3d4.675742063816821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b002f1b6727%3A0x1824e35238b43072!2sCampus%20UCompensar%20Av.%2068!5e0!3m2!1ses-419!2sco!4v1757896028497!5m2!1ses-419!2sco" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      
+    </iframe>
+
+    <!-- Botón -->
+      <a href="solicitar.html"><button>Solicitar</button></a>
+    </div>
+  </section>
+
+  <section class="container mt-5">
+    <!-- Sección del Slider -->
+    <div class="slider-container" id="sliderContainer">
+      <button id="prev" class="slider-btn">&lt;</button>
+      <div class="slider" id="slider">
+        <!-- Las imágenes y el overlay se insertan mediante JavaScript -->
+      </div>
+      <button id="next" class="slider-btn">&gt;</button>
+    </div>
+  </section>
+
+  <!-- =======================
+       JavaScript del Slider
+       ======================= -->
+  <script>
+    
+    const menuToggle = document.getElementById("menuToggle");
+    const menuNav = document.getElementById("menuNav");
+
+    menuToggle.addEventListener("click", () => {
+      menuNav.classList.toggle("show");
+    });
+    
+    // Array de imágenes con su descripción
+    const images = [
+      { url: './Imagenes/imagen_1.jpg', description: 'Promoción 1' },
+      { url: './Imagenes/imagen_1.jpg', description: 'Promoción 2' },
+      { url: './Imagenes/imagen_1.jpg', description: 'Promoción 3' },
+      { url: './Imagenes/imagen_1.jpg', description: 'Promoción 4' },
+      { url: './Imagenes/imagen_1.jpg', description: 'Promoción 5' },
+    ];
+
+    const slider = document.getElementById('slider');
+    let currentIndex = 0; // Índice del primer slide visible
+    const gap = 10;         // Debe coincidir con el gap definido en CSS
+    const slideWidth = 300; // Ancho de cada slide
+    const rotationTime = 3000; // Tiempo de rotación (3 segundos)
+    let autoRotateInterval = null;
+
+    // Generar cada slide dinámicamente
+    images.forEach(item => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+
+      const img = document.createElement('img');
+      img.src = item.url;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      overlay.innerText = item.description;
+
+      slide.appendChild(img);
+      slide.appendChild(overlay);
+      slider.appendChild(slide);
+    });
+
+    // Actualiza la posición del slider
+    const updateSlider = () => {
+      slider.style.transform = `translateX(-${currentIndex * (slideWidth + gap)}px)`;
+    };
+
+    // Función para ir al siguiente slide
+    const nextSlide = () => {
+      if (currentIndex >= images.length - 3) {
+        currentIndex = 0;
+      } else {
+        currentIndex++;
+      }
+      updateSlider();
+    };
+
+    // Función para ir al slide anterior
+    const prevSlide = () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+      } else {
+        currentIndex = images.length - 3;
+      }
+      updateSlider();
+    };
+
+    document.getElementById('next').addEventListener('click', () => {
+      nextSlide();
+      resetAutoRotate();
+    });
+    document.getElementById('prev').addEventListener('click', () => {
+      prevSlide();
+      resetAutoRotate();
+    });
+
+    const startAutoRotate = () => {
+      if (autoRotateInterval === null) {
+        autoRotateInterval = setInterval(nextSlide, rotationTime);
+      }
+    };
+
+    const stopAutoRotate = () => {
+      if (autoRotateInterval !== null) {
+        clearInterval(autoRotateInterval);
+        autoRotateInterval = null;
+      }
+    };
+
+    const resetAutoRotate = () => {
+      stopAutoRotate();
+      startAutoRotate();
+    };
+
+    startAutoRotate();
+
+    // Pausar la auto-rotación al pasar el ratón sobre el slider y reanudar al salir
+    document.getElementById('sliderContainer').addEventListener('mouseenter', stopAutoRotate);
+    document.getElementById('sliderContainer').addEventListener('mouseleave', startAutoRotate);
+  </script>
+</body>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="Imagenes/Logo.png" alt="Logo">
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="#">Terminos y condiciones</a></li>
+          <li><a href="#">Politica de privacidad</a></li>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div class="social">
+        <a href="#"><img src="Imagenes/whatsapp.png" alt="WhatsApp"></a>
+        <a href="#"><img src="Imagenes/instagram.png" alt="Instagram"></a>
+        <a href="#"><img src="Imagenes/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="Imagenes/tik-tok.png" alt="TikTok"></a>
+      </div>
+    </div>
+    <p>Copyright © 2025</p>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</html>
